@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+src="$HOME/.local/src/lua-language-server"
+
+sudo install -d /opt/lua-language-server
+
+sudo cp -a \
+  "$src/bin" \
+  "$src/main.lua" \
+  "$src/debugger.lua" \
+  "$src/LICENSE" \
+  "$src/changelog.md" \
+  "$src/locale" \
+  "$src/meta" \
+  "$src/script" \
+  /opt/lua-language-server/
+
+sudo ln -sfn \
+  /opt/lua-language-server/bin/lua-language-server \
+  /usr/local/bin/lua-language-server

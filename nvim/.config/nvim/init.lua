@@ -13,6 +13,12 @@ vim.o.number = true
 vim.o.ignorecase = true
 vim.o.magic = true
 
+
+-- markdown folding
+vim.g.markdown_folding = 1
+vim.o.foldlevelstart = 1
+vim.o.foldlevel = 1
+
 vim.opt.tw = 100
 
 -- tabs
@@ -66,6 +72,8 @@ if vim.o.loadplugins then
     --adam.plugin.load('nvim-web-devicons')
     --adam.plugin.load('render-markdown')
 end
+
+
 
 
 -- go setup
@@ -142,8 +150,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if client:supports_method('textDocument/completion') then
       vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = _border })
-      vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = _border })
+      -- broke with 0.13.0
+      --vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = _border })
+      --vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = _border })
     end
   end,
 })
