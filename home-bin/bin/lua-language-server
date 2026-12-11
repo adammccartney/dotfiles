@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-
-exec "~/.local/src/lua-language-server/bin/lua-language-server" "$@"
